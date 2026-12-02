@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GBetter</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--ink:#2a2a35;--mut:#7b7b8a;--g:#e0508f;--gs:#fdeaf2;--bd:#efe9ec;--bad:#e8643c;--t:#2e9e6b;--y:#b8860b;--sage:#7f9c6c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+:root[data-theme="dark"]{--bg:#14141f;--card:#1d1d2b;--ink:#ecebf7;--mut:#9d9fb5;--g:#9b9bf5;--gs:#2a2a42;--bd:#2c2c3f;--bad:#ff8a7a;--t:#3dd6c6;--y:#f5c04a;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+h1{font:600 28px 'Fraunces',Georgia,serif;margin:0;color:var(--sage)}
+.tag{color:var(--mut);font-size:14px;margin:0}
+select,input,textarea,button{font:inherit;color:var(--ink)}
+select,input,textarea{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;width:100%}
+select{width:auto}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--bd);margin-bottom:20px}
+nav button{background:none;border:0;padding:10px 12px;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--g);border-color:var(--g);font-weight:600}
+section{display:none}section.on{display:block}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font:600 20px 'Fraunces',Georgia,serif;margin:0 0 10px}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r>*{min-width:0}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+.btn{background:var(--g);color:var(--bg);border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:600;margin-top:14px}
+.ghost{background:none;border:1px solid var(--bd);color:var(--mut);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px}
+.bar{height:8px;background:var(--gs);border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--y),var(--t));border-radius:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{font-size:13px;padding:2px 10px;border-radius:20px;background:var(--gs);color:var(--g)}.pill.strong{color:var(--t);background:color-mix(in srgb,var(--t) 15%,transparent)}.pill.mid{color:var(--y);background:color-mix(in srgb,var(--y) 15%,transparent)}.pill.weak{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.big{font:600 44px 'Fraunces',Georgia,serif;color:var(--g);line-height:1}
+.mut{color:var(--mut);font-size:14px}.up{color:var(--g)}.dn{color:var(--bad)}
+ul{padding-left:18px;margin:6px 0}li{margin:5px 0}
+.pv{max-width:100%;max-height:180px;border-radius:10px;margin-top:10px;display:none}
+.due{border-color:var(--bad)}.pill.off{opacity:.45}.toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;background:var(--g);color:var(--bg);padding:14px;border-radius:12px;z-index:9;cursor:pointer}
+@media (max-width:480px){.r{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<header><div><h1>GBetter</h1><p class="tag" data-i="tag"></p></div>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="fil">Filipino</option><option value="ceb">Bisaya</option><option value="es">Español</option><option value="zh">中文</option><option value="hi">हिन्दी</option></select></header>
+<nav id="nav"><button data-tab="scan" data-i="scan"></button><button data-tab="ins" data-i="ins"></button><button data-tab="plan" data-i="plan"></button><button data-tab="nt" data-i="nt"></button><button data-tab="his" data-i="his"></button><button data-tab="quiz" data-i="quiz"></button><button data-tab="more" data-i="more"></button></nav>
+
+<section id="scan"><div class="c"><h2 data-i="addScore"></h2>
+<label data-i="photo"></label><input type="file" id="img" accept="image/*" capture="environment"><img id="pv" class="pv" alt="">
+<p class="mut" data-i="photoHint"></p>
+<label data-i="subject"></label><input id="sub" list="subs"><datalist id="subs"></datalist>
+<label data-i="topic"></label><input id="top">
+<div class="r"><div><label data-i="score"></label><input id="sc" type="number" min="0" inputmode="decimal"></div><div><label data-i="total"></label><input id="tot" type="number" min="1" inputmode="decimal"></div></div>
+<label data-i="date"></label><input id="dt" type="date">
+<button class="btn" id="add" data-i="save"></button><p id="msg" class="mut"></p></div></section>
+
+<section id="ins"></section><section id="plan"></section>
+
+<section id="nt"><div class="c"><h2 data-i="remind"></h2>
+<input id="rtx" data-p="remText"><label data-i="remAt"></label><input id="rat" type="datetime-local">
+<button class="btn" id="radd" data-i="add"></button><div id="rlist"></div></div>
+<div class="c"><h2 data-i="notes"></h2><textarea id="nbox" rows="6" data-p="noteHold"></textarea></div></section>
+
+<section id="his"></section>
+<section id="quiz"><div class="c"><h2 data-i="cards"></h2><input id="cq" data-p="cqH"><input id="ca" data-p="caH" style="margin-top:8px"><input id="cs" list="subs" data-p="subject" style="margin-top:8px"><button class="btn" id="cadd" data-i="add2"></button></div><div class="c" id="qz"></div></section>
+<section id="more"><div class="c"><h2 data-i="backup"></h2><textarea id="bk" rows="5"></textarea><button class="btn" id="bex" data-i="exp"></button> <button class="btn" id="bim" data-i="imp"></button><p class="mut" data-i="bkHint"></p></div><div class="c"><h2 data-i="report"></h2><textarea id="rp" rows="8" readonly></textarea><button class="btn" id="rbtn" data-i="mk"></button><p class="mut" data-i="rpHint"></p></div></section>
+</div>
+<script>
+/* ===== GROUP 1: STORAGE (load/save data in this browser) ===== */
+const KEY='gbetter_v1';
+let S={lang:'en',entries:[],notes:'',rems:[],goals:{},cards:[],days:[]};
+const $=s=>document.querySelector(s);
+function load(){try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* ===== GROUP 2: LANGUAGE (texts for English, Filipino, Bisaya) ===== */
+const L={
+en:{tag:'Know your scores. Study smarter.',scan:'Scan',ins:'Insights',plan:'Plan',nt:'Notes',his:'History',addScore:'Add a score',photo:'Photo of the paper (optional)',photoHint:'Attach a photo for reference, then type the score shown on it.',subject:'Subject',topic:'Topic (optional)',score:'Your score',total:'Total points',date:'Date',save:'Save score',saved:'Saved. Check Insights.',bad:'Enter subject, score and total (score cannot exceed total).',add:'Add reminder',remind:'Reminders',remAt:'When',remText:'e.g. Review Algebra',notes:'Notes',noteHold:'Write anything you want to remember…',empty:'No scores yet. Add your first one in Scan.',avg:'Overall average',level:'Your level',lv1:'Building basics',lv2:'Getting steady',lv3:'Strong',strong:'Strength',mid:'Growing',weak:'Needs focus',up:'Improved',dn:'Dropped',same:'Steady',first:'First record',del:'Delete',tips:'Study techniques for you',habits:'Daily habits',week:'Your 5-day plan',min:'min',
+tip1:'Use short 20-minute sessions with 5-minute breaks. Explain each idea out loud in simple words.',tip2:'Close your notes and recall what you remember, then check. Redo mistakes from past quizzes.',tip3:'Space your reviews (1, 3, 7 days). Try to teach the topic to someone else.',
+h1:'Study at the same time every day, even if only briefly.',h2:'Keep your phone in another room while studying.',
+p1:'Day 1: Check every mistake in {s}. Write why each was wrong ({m} min).',p2:'Day 2: Study the basics of {s} using the technique above ({m} min).',p3:'Day 3: Practice questions for {s} ({m} min).',p4:'Day 4: Close your notes and recall {s} from memory ({m} min).',p5:'Day 5: Mini self-quiz on {s}, then scan the score here ({m} min).',due:'Due'},
+fil:{tag:'Kilalanin ang iyong marka. Mag-aral nang mas matalino.',scan:'I-scan',ins:'Pagsusuri',plan:'Plano',nt:'Tala',his:'Kasaysayan',addScore:'Magdagdag ng marka',photo:'Larawan ng papel (opsyonal)',photoHint:'Mag-attach ng larawan, saka i-type ang markang nakasulat.',subject:'Asignatura',topic:'Paksa (opsyonal)',score:'Iyong marka',total:'Kabuuang puntos',date:'Petsa',save:'I-save ang marka',saved:'Na-save. Tingnan ang Pagsusuri.',bad:'Ilagay ang asignatura, marka at kabuuan (hindi dapat lampas sa kabuuan).',add:'Magdagdag ng paalala',remind:'Mga paalala',remAt:'Kailan',remText:'hal. Balikan ang Algebra',notes:'Mga tala',noteHold:'Isulat ang gusto mong tandaan…',empty:'Wala pang marka. Magdagdag sa I-scan.',avg:'Pangkalahatang average',level:'Iyong antas',lv1:'Nagsisimula pa lang',lv2:'Unti-unting tumatatag',lv3:'Malakas',strong:'Lakas',mid:'Umuunlad',weak:'Kailangang pagtuunan',up:'Bumuti',dn:'Bumaba',same:'Steady',first:'Unang tala',del:'Burahin',tips:'Mga paraan ng pag-aaral para sa iyo',habits:'Pang-araw-araw na gawi',week:'Iyong 5-araw na plano',min:'min',
+tip1:'Mag-aral nang 20 minuto na may 5 minutong pahinga. Ipaliwanag nang malakas ang bawat ideya sa simpleng salita.',tip2:'Isara ang notes at alalahanin ang natutunan, saka i-check. Ulitin ang mga mali sa nakaraang quiz.',tip3:'Ipagpaliban ang pagbabalik-aral (1, 3, 7 araw). Subukang ituro ang paksa sa iba.',
+h1:'Mag-aral sa parehong oras araw-araw, kahit sandali lang.',h2:'Ilayo ang telepono habang nag-aaral.',
+p1:'Araw 1: Suriin ang bawat mali sa {s}. Isulat kung bakit mali ({m} min).',p2:'Araw 2: Pag-aralan ang batayan ng {s} gamit ang paraan sa itaas ({m} min).',p3:'Araw 3: Magsanay ng mga tanong sa {s} ({m} min).',p4:'Araw 4: Isara ang notes at alalahanin ang {s} ({m} min).',p5:'Araw 5: Maliit na self-quiz sa {s}, saka i-scan ang marka rito ({m} min).',due:'Takdang oras'},
+ceb:{tag:'Ilha imong marka. Pagtuon nga mas maalamon.',scan:'I-scan',ins:'Pagsusi',plan:'Plano',nt:'Nota',his:'Kasaysayan',addScore:'Pagdugang og marka',photo:'Hulagway sa papel (kung gusto)',photoHint:'Pag-attach og hulagway, dayon i-type ang marka niini.',subject:'Hilisgutan',topic:'Topiko (kung gusto)',score:'Imong marka',total:'Total nga puntos',date:'Petsa',save:'I-save ang marka',saved:'Na-save. Tan-awa ang Pagsusi.',bad:'Ibutang ang hilisgutan, marka ug total (dili molapas sa total).',add:'Dugangi og pahinumdom',remind:'Mga pahinumdom',remAt:'Kanus-a',remText:'pananglitan Balika ang Algebra',notes:'Mga nota',noteHold:'Isulat ang gusto nimong hinumdoman…',empty:'Wala pay marka. Pagdugang sa I-scan.',avg:'Kinatibuk-ang average',level:'Imong lebel',lv1:'Nagsugod pa lang',lv2:'Anam-anam nga lig-on',lv3:'Kusgan',strong:'Kalig-on',mid:'Nag-uswag',weak:'Kinahanglan pagtutukan',up:'Miuswag',dn:'Mikubos',same:'Steady',first:'Unang rekord',del:'Papas',tips:'Mga paagi sa pagtuon para nimo',habits:'Adlaw-adlaw nga batasan',week:'Imong 5-ka-adlaw nga plano',min:'min',
+tip1:'Pagtuon og 20 ka minuto uban ang 5 ka minutos nga pahulay. Ipasabot og kusog ang matag ideya sa simple nga pulong.',tip2:'Sirad-i ang notes ug hinumdomi ang nahibaw-an, dayon susiha. Usba ang mga sayop sa miaging quiz.',tip3:'Ipagawas ang pagrepaso (1, 3, 7 ka adlaw). Sulayi pagtudlo sa uban ang topiko.',
+h1:'Pagtuon sa parehas nga oras matag adlaw, bisan gamay lang.',h2:'Ipahilayo ang telepono samtang nagtuon.',
+p1:'Adlaw 1: Susiha ang matag sayop sa {s}. Isulat ngano nga sayop ({m} min).',p2:'Adlaw 2: Tun-i ang basic sa {s} gamit ang paagi sa ibabaw ({m} min).',p3:'Adlaw 3: Pag-praktis og pangutana sa {s} ({m} min).',p4:'Adlaw 4: Sirad-i ang notes ug hinumdomi ang {s} ({m} min).',p5:'Adlaw 5: Gamay nga self-quiz sa {s}, dayon i-scan ang marka dinhi ({m} min).',due:'Oras na'}};
+function t(k){return (L[S.lang]&&L[S.lang][k])||L.en[k]||k}
+function fill(k,s,m){return t(k).replace('{s}',s).replace('{m}',m)}
+function applyLang(){document.documentElement.lang=S.lang;$('#lang').value=S.lang;
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p))}
+
+/* ===== GROUP 9: NEW TEXTS + MORE LANGUAGES (missing words fall back to English) ===== */
+Object.assign(L.en,{quiz:'Quiz',more:'More',cards:'Practice cards',cqH:'Question',caH:'Answer',add2:'Add card',goal:'Goal',reached:'Goal reached',chart:'Progress over time',streak:'Day streak',checkin:'I studied today',checked:'Studied today ✓',b1:'First score',b2:'3-day streak',b3:'7-day streak',b4:'Improver',b5:'Goal reached',b6:'10 scores',noCards:'Add cards for your subjects. Cards from your weakest subject come first.',reveal:'Show answer',got:'I knew it',miss:'Missed it',done:'Round finished',again:'Start again',start:'Start quiz',backup:'Backup and restore',exp:'Export',imp:'Import',bkHint:'Press Export, copy the text and keep it safe. Paste it here and press Import to restore it on any device.',report:'Report for parent or teacher',mk:'Create report',rpHint:'Copy this text and send it.',bkOk:'Imported.',bkBad:'That text is not a valid backup.',alertDue:'Reminder'});
+L.es={tag:'Conoce tus notas. Estudia mejor.',scan:'Escanear',ins:'Análisis',plan:'Plan',nt:'Notas',his:'Historial',quiz:'Práctica',more:'Más',addScore:'Agregar nota',subject:'Materia',score:'Tu puntaje',total:'Puntaje total',date:'Fecha',save:'Guardar',saved:'Guardado. Mira Análisis.',empty:'Aún no hay notas.',avg:'Promedio general',level:'Tu nivel',lv1:'Construyendo bases',lv2:'Avanzando',lv3:'Fuerte',strong:'Fortaleza',mid:'Creciendo',weak:'Necesita atención',del:'Borrar',goal:'Meta'};
+L.zh={tag:'了解成绩，更聪明地学习。',scan:'录入',ins:'分析',plan:'计划',nt:'笔记',his:'历史',quiz:'练习',more:'更多',addScore:'添加分数',subject:'科目',score:'你的得分',total:'总分',date:'日期',save:'保存',saved:'已保存，请查看分析。',empty:'还没有成绩。',avg:'总平均',level:'你的水平',lv1:'打基础',lv2:'逐步稳定',lv3:'优秀',strong:'强项',mid:'进步中',weak:'需要加强',del:'删除',goal:'目标'};
+L.hi={tag:'अपने अंक जानें। समझदारी से पढ़ें।',scan:'स्कैन',ins:'विश्लेषण',plan:'योजना',nt:'नोट्स',his:'इतिहास',quiz:'अभ्यास',more:'अधिक',addScore:'अंक जोड़ें',subject:'विषय',score:'आपके अंक',total:'कुल अंक',date:'तारीख',save:'सेव करें',saved:'सेव हुआ। विश्लेषण देखें।',empty:'अभी कोई अंक नहीं।',avg:'कुल औसत',level:'आपका स्तर',lv1:'बुनियाद बना रहे हैं',lv2:'स्थिर हो रहे हैं',lv3:'मजबूत',strong:'ताकत',mid:'बढ़ रहे हैं',weak:'ध्यान चाहिए',del:'हटाएं',goal:'लक्ष्य'};
+
+/* ===== GROUP 10: PROGRESS CHART, STREAK, BADGES, GOALS ===== */
+function iso(d){return d.toISOString().slice(0,10)}
+function chart(){const p=S.entries.slice().sort((a,b)=>a.date<b.date?-1:1).map(pct);if(p.length<2)return'';
+const W=300,H=90,q=p.map((v,i)=>[i*(W-20)/(p.length-1)+10,H-8-v*(H-16)/100]);
+return'<div class="c"><h2>'+t('chart')+'</h2><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img"><polyline points="'+q.join(' ')+'" fill="none" stroke="var(--g)" stroke-width="2.5" stroke-linejoin="round"/>'+q.map(a=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="3" fill="var(--g)"/>').join('')+'</svg></div>'}
+function streak(){const d=new Set(S.days.concat(S.entries.map(e=>e.date)));let n=0,c=new Date();if(!d.has(iso(c)))c.setDate(c.getDate()-1);while(d.has(iso(c))){n++;c.setDate(c.getDate()-1)}return n}
+function badgesHtml(a){const s=streak(),on=S.days.includes(today()),
+got=[S.entries.length>=1,s>=3,s>=7,a.subs.some(x=>x.delta!==null&&x.delta>=5),a.subs.some(x=>S.goals[x.name]&&x.avg>=S.goals[x.name]),S.entries.length>=10];
+return'<div class="c"><div class="row"><b>'+t('streak')+': '+s+'</b><button class="ghost" id="ck" '+(on?'disabled':'')+'>'+(on?t('checked'):t('checkin'))+'</button></div><div style="margin-top:10px">'+['b1','b2','b3','b4','b5','b6'].map((k,i)=>'<span class="pill'+(got[i]?'':' off')+'" style="margin:0 6px 6px 0;display:inline-block">'+(got[i]?'✓ ':'')+t(k)+'</span>').join('')+'</div></div>'}
+function goalRow(s){const g=S.goals[s.name];
+return'<div class="row" style="margin-top:8px"><span class="mut">'+t('goal')+' %</span><input type="number" min="1" max="100" style="width:80px" data-goal="'+esc(s.name)+'" value="'+(g||'')+'"></div>'+(g?'<div class="bar"><i style="width:'+Math.min(100,Math.round(s.avg/g*100))+'%"></i></div><div class="mut">'+(s.avg>=g?t('reached'):s.avg+'/'+g+'%')+'</div>':'')}
+
+/* ===== GROUP 11: PRACTICE CARDS + QUIZ (weakest subject first) ===== */
+let Q=null;
+function addCard(){const q=$('#cq').value.trim(),a=$('#ca').value.trim(),s=$('#cs').value.trim();if(!q||!a)return;S.cards.push({id:Date.now(),q,a,s});$('#cq').value=$('#ca').value='';save();renderQuiz()}
+function startQuiz(){const w={};analyze().subs.forEach(x=>w[x.name]=x.avg);Q={list:S.cards.slice().sort((x,y)=>(w[x.s]??101)-(w[y.s]??101)),i:0,ok:0,show:false}}
+function listCards(){return'<ul style="list-style:none;padding:0">'+S.cards.map(c=>'<li class="row"><span>'+esc(c.q)+'</span><button class="ghost" data-cd="'+c.id+'">'+t('del')+'</button></li>').join('')+'</ul>'}
+function renderQuiz(){const el=$('#qz');
+if(!S.cards.length){el.textContent=t('noCards');return}
+if(!Q){el.innerHTML='<button class="btn" data-qa="start">'+t('start')+'</button>'+listCards();return}
+if(Q.i>=Q.list.length){el.innerHTML='<b>'+t('done')+': '+Q.ok+'/'+Q.list.length+'</b><br><button class="btn" data-qa="start">'+t('again')+'</button>';return}
+const c=Q.list[Q.i];
+el.innerHTML='<div class="mut">'+(Q.i+1)+'/'+Q.list.length+(c.s?' · '+esc(c.s):'')+'</div><p><b>'+esc(c.q)+'</b></p>'+(Q.show?'<p>'+esc(c.a)+'</p><button class="btn" data-qa="ok">'+t('got')+'</button> <button class="ghost" data-qa="no">'+t('miss')+'</button>':'<button class="btn" data-qa="show">'+t('reveal')+'</button>')}
+
+/* ===== GROUP 12: ALERTS (pop-up when a reminder is due) ===== */
+function showToast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),15000)}
+function checkDue(){const now=Date.now();S.rems.forEach(r=>{if(!r.al&&new Date(r.at).getTime()<=now){r.al=1;save();
+try{if(window.Notification&&Notification.permission==='granted')new Notification('GBetter',{body:r.text})}catch(e){}
+showToast(t('alertDue')+': '+r.text)}})}
+
+/* ===== GROUP 13: BACKUP + REPORT FOR PARENT/TEACHER ===== */
+function exportData(){$('#bk').value=JSON.stringify(S)}
+function importData(){try{const o=JSON.parse($('#bk').value);if(!Array.isArray(o.entries))throw 0;S=Object.assign({lang:'en',entries:[],notes:'',rems:[],goals:{},cards:[],days:[]},o);save();$('#nbox').value=S.notes||'';renderAll();showToast(t('bkOk'))}catch(e){showToast(t('bkBad'))}}
+function makeReport(){const a=analyze();if(!a.subs.length){$('#rp').value=t('empty');return}
+$('#rp').value='GBetter · '+today()+'\n'+t('avg')+': '+a.all+'% ('+t('lv'+a.level)+')\n'+t('streak')+': '+streak()+'\n\n'+a.subs.map(s=>s.name+': '+s.avg+'% - '+t(s.status)+(s.delta===null?'':' ('+(s.delta>0?'+':'')+s.delta+'%)')).join('\n')}
+function bindMore(){$('#cadd').onclick=addCard;$('#bex').onclick=exportData;$('#bim').onclick=importData;$('#rbtn').onclick=makeReport;
+$('#radd').addEventListener('click',()=>{try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}});
+document.body.addEventListener('click',e=>{const d=e.target.dataset;
+if(e.target.id==='ck'){S.days.push(today());save();renderAll()}
+if(d.cd){S.cards=S.cards.filter(c=>c.id!=d.cd);save();renderQuiz()}
+if(d.qa){if(d.qa==='start')startQuiz();else if(d.qa==='show')Q.show=true;else{if(d.qa==='ok')Q.ok++;Q.i++;Q.show=false}renderQuiz()}});
+document.body.addEventListener('change',e=>{const g=e.target.dataset.goal;if(g){const v=parseFloat(e.target.value);if(v>0)S.goals[g]=v;else delete S.goals[g];save();renderIns()}})}
+
+/* ===== GROUP 3: ANALYSIS (strengths, weaknesses, trends, level) ===== */
+function pct(e){return Math.round(e.score/e.total*100)}
+function analyze(){const g={};
+S.entries.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(e=>{(g[e.subject]=g[e.subject]||[]).push(pct(e))});
+const subs=Object.keys(g).map(n=>{const p=g[n],avg=Math.round(p.reduce((a,b)=>a+b,0)/p.length);
+const d=p.length>1?p[p.length-1]-p[p.length-2]:null;
+return{name:n,avg,n:p.length,delta:d,status:avg>=80?'strong':avg<60?'weak':'mid'}});
+const all=subs.length?Math.round(subs.reduce((a,s)=>a+s.avg,0)/subs.length):0;
+return{subs,all,level:all<50?1:all<75?2:3}}
+
+/* ===== GROUP 4: STUDY PLAN (techniques, habits, 5-day plan) ===== */
+function buildPlan(a){const m=a.level==1?20:a.level==2?30:40;
+const w=a.subs.slice().sort((x,y)=>x.avg-y.avg),s1=w[0].name,s2=(w[1]||w[0]).name;
+return{tip:t('tip'+a.level),days:[fill('p1',s1,m),fill('p2',s1,m),fill('p3',s2,m),fill('p4',s1,m),fill('p5',s2,m)]}}
+
+/* ===== GROUP 5: SCREENS (draw Insights, Plan, History) ===== */
+function trend(d){if(d===null)return'<span class="mut">'+t('first')+'</span>';
+if(d>=5)return'<span class="up">▲ '+t('up')+' +'+d+'%</span>';
+if(d<=-5)return'<span class="dn">▼ '+t('dn')+' '+d+'%</span>';return'<span class="mut">● '+t('same')+'</span>'}
+function renderIns(){const a=analyze(),el=$('#ins');
+if(!a.subs.length){el.innerHTML='<div class="c">'+t('empty')+'</div>';return}
+el.innerHTML='<div class="c"><div class="mut">'+t('avg')+'</div><div class="big">'+a.all+'%</div><p>'+t('level')+': <b>'+t('lv'+a.level)+'</b></p></div>'+chart()+badgesHtml(a)+
+a.subs.map(s=>'<div class="c"><div class="row"><b>'+esc(s.name)+'</b><span class="pill '+s.status+'">'+t(s.status)+'</span></div><div class="bar"><i style="width:'+s.avg+'%"></i></div><div class="row"><span class="mut">'+s.avg+'% · '+s.n+'×</span>'+trend(s.delta)+'</div>'+goalRow(s)+'</div>').join('')}
+function renderPlan(){const a=analyze(),el=$('#plan');
+if(!a.subs.length){el.innerHTML='<div class="c">'+t('empty')+'</div>';return}
+const p=buildPlan(a);
+el.innerHTML='<div class="c"><h2>'+t('tips')+'</h2><p>'+p.tip+'</p></div><div class="c"><h2>'+t('week')+'</h2><ul>'+p.days.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul></div><div class="c"><h2>'+t('habits')+'</h2><ul><li>'+t('h1')+'</li><li>'+t('h2')+'</li></ul></div>'}
+function renderHis(){const el=$('#his');
+if(!S.entries.length){el.innerHTML='<div class="c">'+t('empty')+'</div>';return}
+el.innerHTML=S.entries.slice().sort((a,b)=>a.date<b.date?1:-1).map(e=>'<div class="c row"><div><b>'+esc(e.subject)+'</b>'+(e.topic?' <span class="mut">'+esc(e.topic)+'</span>':'')+'<div class="mut">'+e.date+' · '+e.score+'/'+e.total+' ('+pct(e)+'%)</div></div><button class="ghost" data-del="'+e.id+'">'+t('del')+'</button></div>').join('')}
+function renderSubs(){$('#subs').innerHTML=[...new Set(S.entries.map(e=>e.subject))].map(s=>'<option value="'+esc(s)+'">').join('')}
+
+/* ===== GROUP 6: REMINDERS & NOTES ===== */
+function renderRems(){const now=Date.now();
+$('#rlist').innerHTML=S.rems.slice().sort((a,b)=>a.at<b.at?-1:1).map(r=>{const due=new Date(r.at).getTime()<=now;
+return'<div class="c row '+(due?'due':'')+'" style="margin-top:10px"><div>'+esc(r.text)+'<div class="mut">'+r.at.replace('T',' ')+(due?' · <b class="dn">'+t('due')+'</b>':'')+'</div></div><button class="ghost" data-rd="'+r.id+'">'+t('del')+'</button></div>'}).join('')}
+function addRem(){const x=$('#rtx').value.trim(),a=$('#rat').value;if(!x||!a)return;
+S.rems.push({id:Date.now(),text:x,at:a});$('#rtx').value='';save();renderRems()}
+
+/* ===== GROUP 7: SCAN FORM (photo preview + save a score) ===== */
+function addScore(){const sub=$('#sub').value.trim(),sc=parseFloat($('#sc').value),tot=parseFloat($('#tot').value);
+if(!sub||isNaN(sc)||isNaN(tot)||tot<=0||sc<0||sc>tot){$('#msg').textContent=t('bad');return}
+S.entries.push({id:Date.now(),subject:sub,topic:$('#top').value.trim(),score:sc,total:tot,date:$('#dt').value||today()});
+save();['#sc','#tot','#top'].forEach(i=>$(i).value='');$('#img').value='';$('#pv').style.display='none';
+$('#msg').textContent=t('saved');renderAll()}
+function today(){return new Date().toISOString().slice(0,10)}
+
+/* ===== GROUP 8: APP START (tabs, events, first load) ===== */
+function renderAll(){applyLang();renderIns();renderPlan();renderHis();renderSubs();renderRems();renderQuiz();checkDue()}
+function tab(n){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==n));
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab==n))}
+load();$('#dt').value=today();$('#nbox').value=S.notes||'';renderAll();tab('scan');
+$('#nav').onclick=e=>{if(e.target.dataset.tab)tab(e.target.dataset.tab)};
+$('#lang').onchange=e=>{S.lang=e.target.value;save();renderAll()};
+$('#add').onclick=addScore;$('#radd').onclick=addRem;
+$('#nbox').oninput=e=>{S.notes=e.target.value;save()};
+$('#img').onchange=e=>{const f=e.target.files[0],p=$('#pv');if(f){p.src=URL.createObjectURL(f);p.style.display='block'}};
+document.body.onclick=e=>{const d=e.target.dataset;
+if(d.del){S.entries=S.entries.filter(x=>x.id!=d.del);save();renderAll()}
+if(d.rd){S.rems=S.rems.filter(x=>x.id!=d.rd);save();renderRems()}};
+setInterval(()=>{renderRems();checkDue()},30000);bindMore();
+</script></body></html>
